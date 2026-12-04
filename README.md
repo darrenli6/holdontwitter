@@ -20,7 +20,7 @@ Powered by [twitterapi.io](https://twitterapi.io/?ref=l30gc41t): bring your own 
 - **Watch list** – add handles (`@name`, `name`, or a profile link; paste several at once) to see each account's count for the day.
 - **Look back** – step back up to 14 days with ‹ ›.
 - **7-day strip** – totals are saved in your browser each time a day loads, so the week view costs no extra API calls.
-- **Auto refresh** – every 10 minutes while the tab is visible, or tap ⟳.
+- **Auto refresh** – every 6 hours while the page is open (even in a background tab), or tap ⟳.
 - **At most one request a minute** – each account and day is fetched from twitterapi.io at most once every 60 seconds. Reloading the page, clicking refresh again, or opening a second tab within the minute reuses the last result. The refresh and retry buttons show a countdown until they unlock.
 - **Private by design** – the API key, goal and handles live only in your browser's `localStorage`. There is no database and no account.
 - **English / 中文** – switch the dashboard language from the header (English by default, remembered in your browser).
@@ -64,7 +64,7 @@ npm run build && npm start
 
 [twitterapi.io](https://twitterapi.io/?ref=l30gc41t) bills **per tweet returned** (about $0.15 per 1,000 tweets at the time of writing). Each request returns up to 20 tweets, and the app pages back only as far as the start of the chosen day. For example, an account that posts 30 times a day costs about 2 requests per refresh.
 
-- Today refreshes every 10 minutes while the page is open and visible. A finished past day is fetched once and kept.
+- Today refreshes every 6 hours while the page is open, including in a background tab. A finished past day is fetched once and kept.
 - One account and day is never requested twice within 60 seconds. This applies in the browser (results are saved in `localStorage`, so reloads are free) and on the server (a 60-second in-memory cache per key, account and day, errors included).
 - Free-tier keys are heavily rate limited. The server retries `429` responses with backoff, but long watch lists may still need a moment.
 - Paging stops after 30 pages (~600 tweets). If a day has more, the card says the count is partial.

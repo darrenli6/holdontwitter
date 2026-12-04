@@ -33,7 +33,7 @@ const en = {
   today: "Today",
   yesterday: "Yesterday",
   formatDate: (m: number, d: number) => `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${d}`,
-  beijingNow: (time: string) => `Beijing time ${time} · auto-refresh every 10 min, at most once a minute`,
+  beijingNow: (time: string) => `Beijing time ${time} · auto-refresh every 6 hours, at most once a minute`,
 
   // Me card
   myProgress: "My progress",
@@ -135,7 +135,7 @@ const zh: Messages = {
   today: "今天",
   yesterday: "昨天",
   formatDate: (m, d) => `${m}月${d}日`,
-  beijingNow: (time) => `北京时间 ${time} · 每 10 分钟自动刷新，每分钟最多请求一次`,
+  beijingNow: (time) => `北京时间 ${time} · 每 6 小时自动刷新，每分钟最多请求一次`,
 
   myProgress: "我的进度",
   goalMet: "目标完成！",

@@ -25,7 +25,7 @@ export class DayError extends Error {
   }
 }
 
-const TEN_MINUTES = 10 * 60 * 1000;
+const SIX_HOURS = 6 * 60 * 60 * 1000;
 
 /**
  * Inside the one-minute cooldown this answers from the cache and never touches
@@ -74,11 +74,13 @@ export function useUserDay(userName: string, date: string, apiKey: string, isTod
     // asks again once they are older than staleTime.
     initialData: () => readEntry(key)?.data,
     initialDataUpdatedAt: () => readEntry(key)?.data?.fetchedAt,
-    // Today is polled while the tab is visible. A past day no longer changes,
+    // Today is polled every six hours while the page is open, even in a
+    // background tab. A past day no longer changes,
     // unless the copy we hold was fetched before that day was over.
     staleTime: (q) =>
       isToday ? 5 * 60 * 1000 : (q.state.data?.fetchedAt ?? 0) >= beijingDayRange(date).end ? Infinity : 0,
-    refetchInterval: isToday ? TEN_MINUTES : false,
+    refetchInterval: isToday ? SIX_HOURS : false,
+    refetchIntervalInBackground: true,
   });
 
   const total = query.data?.counts.total;
